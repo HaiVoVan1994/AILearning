@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- Suppress assembly version conflict warning — EF Core 10.0.8 wins over Npgsql's transitive 10.0.4 -->
+    <NoWarn>MSB3277</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Pin EF Core to same version as Infrastructure to resolve transitive conflict with Npgsql 10.0.2 -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.8" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\QuyTrinhAI.Core\QuyTrinhAI.Core.csproj" />
+    <ProjectReference Include="..\QuyTrinhAI.Infrastructure\QuyTrinhAI.Infrastructure.csproj" />
+  </ItemGroup>
+
+
+</Project>

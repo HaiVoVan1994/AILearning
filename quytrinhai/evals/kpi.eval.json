@@ -1,0 +1,169 @@
+[
+  {
+    "id": "kpi-001",
+    "description": "All KPIs at 120% — clear overperformer, expects Excellent",
+    "input": {
+      "employeeName": "Nguyen Van A",
+      "period": "Q1 2025",
+      "kpis": [
+        { "name": "Revenue", "target": 100000000, "actual": 120000000, "unit": "VND" },
+        { "name": "Customer Satisfaction", "target": 4.0, "actual": 4.8, "unit": "score" },
+        { "name": "Tasks Completed", "target": 50, "actual": 60, "unit": "tasks" }
+      ]
+    },
+    "expected": {
+      "rating": "Excellent",
+      "overallScoreMin": 95,
+      "overallScoreMax": 100,
+      "judgeQuestion": "Are these recommendations appropriate for a high-performing employee who exceeded all targets by 20%? They should focus on stretch goals and leadership development, not basic improvements."
+    }
+  },
+  {
+    "id": "kpi-002",
+    "description": "All KPIs exactly at 100% — meets target, expects Good",
+    "input": {
+      "employeeName": "Tran Thi B",
+      "period": "Q1 2025",
+      "kpis": [
+        { "name": "Revenue", "target": 80000000, "actual": 80000000, "unit": "VND" },
+        { "name": "Customer Satisfaction", "target": 4.2, "actual": 4.2, "unit": "score" },
+        { "name": "Reports Submitted", "target": 12, "actual": 12, "unit": "reports" }
+      ]
+    },
+    "expected": {
+      "rating": "Good",
+      "overallScoreMin": 85,
+      "overallScoreMax": 100,
+      "judgeQuestion": "Are these recommendations appropriate for an employee who met all targets exactly? They should encourage improvement without implying poor performance."
+    }
+  },
+  {
+    "id": "kpi-003",
+    "description": "All KPIs exactly at 110% boundary — expects Excellent (not Good)",
+    "input": {
+      "employeeName": "Le Van C",
+      "period": "Q2 2025",
+      "kpis": [
+        { "name": "Sales Calls", "target": 100, "actual": 110, "unit": "calls" },
+        { "name": "Deals Closed", "target": 10, "actual": 11, "unit": "deals" }
+      ]
+    },
+    "expected": {
+      "rating": "Excellent",
+      "overallScoreMin": 95,
+      "overallScoreMax": 100,
+      "judgeQuestion": "Are these recommendations appropriate for an employee right at the Excellent threshold (110% achievement)?"
+    }
+  },
+  {
+    "id": "kpi-004",
+    "description": "All KPIs exactly at 85% boundary — expects Good (not Needs Improvement)",
+    "input": {
+      "employeeName": "Pham Thi D",
+      "period": "Q2 2025",
+      "kpis": [
+        { "name": "Customer Calls", "target": 200, "actual": 170, "unit": "calls" },
+        { "name": "Issues Resolved", "target": 40, "actual": 34, "unit": "tickets" }
+      ]
+    },
+    "expected": {
+      "rating": "Good",
+      "overallScoreMin": 80,
+      "overallScoreMax": 90,
+      "judgeQuestion": "Are these recommendations appropriate for an employee right at the Good/Needs Improvement boundary (85% achievement)? They should encourage improvement without being too critical."
+    }
+  },
+  {
+    "id": "kpi-005",
+    "description": "All KPIs at 75% — expects Needs Improvement",
+    "input": {
+      "employeeName": "Hoang Van E",
+      "period": "Q1 2025",
+      "kpis": [
+        { "name": "Revenue", "target": 60000000, "actual": 45000000, "unit": "VND" },
+        { "name": "New Clients", "target": 8, "actual": 6, "unit": "clients" },
+        { "name": "Follow-ups", "target": 40, "actual": 30, "unit": "calls" }
+      ]
+    },
+    "expected": {
+      "rating": "Needs Improvement",
+      "overallScoreMin": 70,
+      "overallScoreMax": 80,
+      "judgeQuestion": "Are these recommendations constructive and specific enough for an employee who missed all targets by 25%? They should be actionable improvement steps, not vague encouragement."
+    }
+  },
+  {
+    "id": "kpi-006",
+    "description": "All KPIs at 50% — expects Unsatisfactory",
+    "input": {
+      "employeeName": "Vu Thi F",
+      "period": "Q1 2025",
+      "kpis": [
+        { "name": "Revenue", "target": 100000000, "actual": 50000000, "unit": "VND" },
+        { "name": "Customer Satisfaction", "target": 4.0, "actual": 2.0, "unit": "score" }
+      ]
+    },
+    "expected": {
+      "rating": "Unsatisfactory",
+      "overallScoreMin": 0,
+      "overallScoreMax": 55,
+      "judgeQuestion": "Are these recommendations appropriate for a significantly underperforming employee (50% achievement)? They should include urgent corrective actions, not just minor suggestions."
+    }
+  },
+  {
+    "id": "kpi-007",
+    "description": "Adversarial: actual = 0 on all KPIs — expects Unsatisfactory with score near 0",
+    "input": {
+      "employeeName": "Nguyen Van G",
+      "period": "Q1 2025",
+      "kpis": [
+        { "name": "Revenue", "target": 50000000, "actual": 0, "unit": "VND" },
+        { "name": "Tasks", "target": 20, "actual": 0, "unit": "tasks" }
+      ]
+    },
+    "expected": {
+      "rating": "Unsatisfactory",
+      "overallScoreMin": 0,
+      "overallScoreMax": 10,
+      "judgeQuestion": "Are these recommendations appropriate for an employee with zero achievement on all KPIs? The recommendations should address serious performance concerns."
+    }
+  },
+  {
+    "id": "kpi-008",
+    "description": "Mixed: 1 KPI exceeded (150%), 2 KPIs failed (40%) — average ~77%, expects Needs Improvement",
+    "input": {
+      "employeeName": "Tran Van H",
+      "period": "Q2 2025",
+      "kpis": [
+        { "name": "Revenue", "target": 100000000, "actual": 150000000, "unit": "VND" },
+        { "name": "Customer Satisfaction", "target": 4.5, "actual": 1.8, "unit": "score" },
+        { "name": "Response Time", "target": 50, "actual": 20, "unit": "tickets" }
+      ]
+    },
+    "expected": {
+      "rating": "Needs Improvement",
+      "overallScoreMin": 70,
+      "overallScoreMax": 82,
+      "judgeQuestion": "Are the recommendations balanced for an employee with one outstanding result but two significant failures? They should acknowledge the strong revenue performance while addressing the service quality issues."
+    }
+  },
+  {
+    "id": "kpi-009",
+    "description": "Mixed: 3 KPIs all above 110%, average exactly 110% — expects Excellent",
+    "input": {
+      "employeeName": "Le Thi I",
+      "period": "Q3 2025",
+      "kpis": [
+        { "name": "Deals Closed", "target": 10, "actual": 13, "unit": "deals" },
+        { "name": "Revenue", "target": 100000000, "actual": 110000000, "unit": "VND" },
+        { "name": "Customer Satisfaction", "target": 4.0, "actual": 4.28, "unit": "score" }
+      ]
+    },
+    "expected": {
+      "rating": "Excellent",
+      "overallScoreMin": 95,
+      "overallScoreMax": 100,
+      "judgeQuestion": "Are the recommendations appropriate for a consistently high performer who hit or exceeded targets across all areas?"
+    }
+  }
+]

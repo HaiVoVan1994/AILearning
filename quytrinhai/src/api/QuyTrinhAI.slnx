@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="QuyTrinhAI.AI/QuyTrinhAI.AI.csproj" />
+  <Project Path="QuyTrinhAI.Api/QuyTrinhAI.Api.csproj" />
+  <Project Path="QuyTrinhAI.Core/QuyTrinhAI.Core.csproj" />
+  <Project Path="QuyTrinhAI.Infrastructure/QuyTrinhAI.Infrastructure.csproj" />
+</Solution>

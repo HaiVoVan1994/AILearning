@@ -1,0 +1,38 @@
+# ===== .NET =====
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.csproj.user
+TestResults/
+*.nupkg
+*.snupkg
+
+# ===== Environment / Secrets =====
+.env
+.env.local
+.env.*.local
+appsettings.Development.json
+appsettings.Local.json
+
+# ===== Node / React =====
+node_modules/
+dist/
+.cache/
+*.local
+
+# ===== Logs =====
+logs/
+*.log
+npm-debug.log*
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== IDE =====
+.idea/
+.vscode/settings.json
+*.swp
